@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d2b">
+  <title>APOCALYPSE | Disaster Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview">
+        <span class="brand-mark">A</span>
+        <span><strong>APOCALYPSE</strong><small data-i18n="brandSub">Emergency Control</small></span>
+      </a>
+      <div class="side-label" data-i18n="workspace">WORKSPACE</div>
+      <nav class="side-nav" id="sideNav">
+        <button class="nav-link active" data-page="overview"><span class="nav-icon">▦</span><span data-i18n="overview">Overview</span></button>
+        <button class="nav-link" data-page="disasters"><span class="nav-icon">⚠</span><span data-i18n="disasters">Disasters</span><span class="nav-count" id="disasterNavCount">0</span></button>
+        <button class="nav-link" data-page="districts"><span class="nav-icon">⌖</span><span data-i18n="districts">Districts</span></button>
+        <button class="nav-link" data-page="rescue"><span class="nav-icon">✚</span><span data-i18n="rescue">Rescue & Missions</span></button>
+        <button class="nav-link" data-page="resources"><span class="nav-icon">▤</span><span data-i18n="resources">Resources</span></button>
+        <button class="nav-link" data-page="evacuation"><span class="nav-icon">⇢</span><span data-i18n="evacuation">Evacuation</span></button>
+        <button class="nav-link" data-page="reports"><span class="nav-icon">▥</span><span data-i18n="reports">Reports</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-status"><span class="status-dot"></span><span data-i18n="systemOnline">System Demo Active</span></div>
+        <p>APOCALYPSE <span>v1.0</span></p>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+          <div><div class="eyebrow" data-i18n="controlCenter">EMERGENCY RESPONSE PLATFORM</div><div class="topbar-title" data-i18n="controlTitle">Disaster Control Center</div></div>
+        </div>
+        <div class="topbar-actions">
+          <span class="live-indicator"><i></i><span data-i18n="liveDemo">LIVE DEMO</span></span>
+          <button class="language-button" id="languageToggle"><span>文</span><b id="languageLabel">العربية</b></button>
+          <button class="avatar" title="Administrator">AD</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page active" id="page-overview">
+          <div class="welcome-row">
+            <div><p class="eyebrow" data-i18n="overviewEyebrow">SITUATION ROOM / 01</p><h1 data-i18n="welcomeTitle">Emergency overview</h1><p class="muted" data-i18n="welcomeText">Monitor incidents, coordinate response teams, and manage critical resources.</p></div>
+            <button class="primary-button" data-go="disasters">＋ <span data-i18n="newIncident">Register an incident</span></button>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span data-i18n="totalIncidents">Total incidents</span><span class="metric-icon orange">⚠</span></div><strong id="metricIncidents">0</strong><small data-i18n="recordedIncidents">Recorded in this session</small></article>
+            <article class="metric-card"><div class="metric-top"><span data-i18n="affectedDistricts">Affected districts</span><span class="metric-icon blue">⌖</span></div><strong id="metricDistricts">0</strong><small data-i18n="ofSixAreas">Out of 6 operational areas</small></article>
+            <article class="metric-card"><div class="metric-top"><span data-i18n="activeMissions">Active missions</span><span class="metric-icon green">✚</span></div><strong id="metricMissions">0</strong><small data-i18n="teamsInField">Response teams in the field</small></article>
+            <article class="metric-card"><div class="metric-top"><span data-i18n="availableResources">Available resources</span><span class="metric-icon purple">▤</span></div><strong id="metricResources">0</strong><small data-i18n="resourceUnits">Total available units</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel incident-panel"><div class="panel-heading"><div><h2 data-i18n="recentIncidents">Recent incidents</h2><p data-i18n="incidentSubtitle">Latest registered emergency events</p></div><button class="text-button" data-go="disasters" data-i18n="viewAll">View all →</button></div><div id="recentIncidents" class="table-wrap"></div></article>
+            <article class="panel response-panel"><div class="panel-heading"><div><h2 data-i18n="responseStatus">Response status</h2><p data-i18n="responseSubtitle">Rescue team availability</p></div><span class="soft-badge" data-i18n="teams">TEAMS</span></div><div id="teamOverview" class="team-overview"></div></article>
+            <article class="panel district-panel"><div class="panel-heading"><div><h2 data-i18n="districtSnapshot">District snapshot</h2><p data-i18n="districtSubtitle">Damage level across the city</p></div><button class="text-button" data-go="districts" data-i18n="details">Details →</button></div><div id="districtSnapshot" class="district-snapshot"></div></article>
+            <article class="panel activity-panel"><div class="panel-heading"><div><h2 data-i18n="activityLog">Activity log</h2><p data-i18n="activitySubtitle">Recent system actions</p></div></div><div id="activityLog" class="activity-list"></div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-disasters">
+          <div class="page-heading"><div><p class="eyebrow" data-i18n="disasterEyebrow">INCIDENT MANAGEMENT / 02</p><h1 data-i18n="disasterTitle">Disaster management</h1><p class="muted" data-i18n="disasterIntro">Register an earthquake, flood, or fire and calculate its estimated impact.</p></div></div>
+          <div class="panel form-panel"><div class="panel-heading"><div><h2 data-i18n="registerDisaster">Register new incident</h2><p data-i18n="registerHint">Complete the fields to add an incident to the system.</p></div><span class="soft-badge orange-badge" data-i18n="newRecord">NEW RECORD</span></div>
+            <form id="disasterForm" class="form-grid">
+              <label><span data-i18n="disasterType">Disaster type</span><select id="disasterType" required><option value="Earthquake" data-i18n="earthquake">Earthquake</option><option value="Flood" data-i18n="flood">Flood</option><option value="Fire" data-i18n="fire">Fire</option></select></label>
+              <label><span data-i18n="targetDistrict">Target district</span><select id="disasterDistrict" required></select></label>
+              <label><span data-i18n="severity">Severity</span><select id="disasterSeverity"><option value="Low" data-i18n="low">Low</option><option value="Medium" selected data-i18n="medium">Medium</option><option value="High" data-i18n="high">High</option><option value="Critical" data-i18n="critical">Critical</option></select></label>
+              <div class="form-action"><button class="primary-button" type="submit" data-i18n="addIncident">＋ Add incident</button></div>
+            </form>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><h2 data-i18n="incidentRegistry">Incident registry</h2><p data-i18n="allIncidents">All incidents recorded in this demo</p></div><span class="count-pill" id="incidentCount">0</span></div><div id="disasterTable" class="table-wrap"></div></article>
+        </section>
+
+        <section class="page" id="page-districts">
+          <div class="page-heading"><div><p class="eyebrow" data-i18n="districtEyebrow">CITY MONITORING / 03</p><h1 data-i18n="districtTitle">Districts & infrastructure</h1><p class="muted" data-i18n="districtIntro">Track damage percentage and operational status for all six districts.</p></div></div>
+          <div class="district-cards" id="districtCards"></div>
+          <div class="panel facilities-panel"><div class="panel-heading"><div><h2 data-i18n="facilitiesTitle">Critical facilities</h2><p data-i18n="facilitiesHint">Important services located inside the geographic areas</p></div></div><div class="facility-cards" id="facilityCards"></div></div>
+        </section>
+
+        <section class="page" id="page-rescue">
+          <div class="page-heading"><div><p class="eyebrow" data-i18n="rescueEyebrow">FIELD OPERATIONS / 04</p><h1 data-i18n="rescueTitle">Rescue teams & missions</h1><p class="muted" data-i18n="rescueIntro">Assign available teams to incidents and track mission progress.</p></div></div>
+          <div class="two-column">
+            <article class="panel"><div class="panel-heading"><div><h2 data-i18n="createMission">Create a mission</h2><p data-i18n="missionHint">Choose an incident, team, and target district.</p></div></div>
+              <form id="missionForm" class="stack-form"><label><span data-i18n="linkedIncident">Linked incident</span><select id="missionDisaster" required></select></label><label><span data-i18n="rescueTeam">Rescue team</span><select id="missionTeam" required></select></label><label><span data-i18n="missionDistrict">Target district</span><select id="missionDistrict" required></select></label><button class="primary-button" type="submit" data-i18n="createMissionButton">Create mission</button></form>
+            </article>
+            <article class="panel"><div class="panel-heading"><div><h2 data-i18n="teamRoster">Team roster</h2><p data-i18n="teamRosterHint">Current availability of response teams</p></div></div><div id="teamRoster" class="roster-list"></div></article>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><h2 data-i18n="missionBoard">Mission board</h2><p data-i18n="missionBoardHint">Complete or close active missions</p></div><span class="count-pill" id="missionCount">0</span></div><div id="missionTable" class="table-wrap"></div></article>
+        </section>
+
+        <section class="page" id="page-resources">
+          <div class="page-heading"><div><p class="eyebrow" data-i18n="resourceEyebrow">SUPPLY & LOGISTICS / 05</p><h1 data-i18n="resourceTitle">Resource management</h1><p class="muted" data-i18n="resourceIntro">Monitor stock levels, add supplies, and record resource usage.</p></div></div>
+          <div class="resource-summary" id="resourceSummary"></div>
+          <div class="two-column">
+            <article class="panel"><div class="panel-heading"><div><h2 data-i18n="updateStock">Update stock</h2><p data-i18n="stockHint">Add new units or use existing supplies.</p></div></div>
+              <form id="resourceForm" class="stack-form"><label><span data-i18n="resource">Resource</span><select id="resourceName"><option value="Food" data-i18n="food">Food</option><option value="Water" data-i18n="water">Water</option><option value="Medical Kits" data-i18n="medicalKits">Medical Kits</option><option value="Fuel" data-i18n="fuel">Fuel</option></select></label><label><span data-i18n="quantity">Quantity</span><input type="number" id="resourceQuantity" min="1" value="25" required></label><div class="button-row"><button class="primary-button" type="submit" data-action="add" data-i18n="addStock">＋ Add stock</button><button class="secondary-button" type="button" id="useResource" data-i18n="useStock">− Use stock</button></div></form>
+            </article>
+            <article class="panel"><div class="panel-heading"><div><h2 data-i18n="stockAlerts">Stock alerts</h2><p data-i18n="stockAlertsHint">Resources at or below minimum level</p></div></div><div id="stockAlerts" class="alert-list"></div></article>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><h2 data-i18n="inventory">Inventory overview</h2><p data-i18n="inventoryHint">Available and consumed quantities</p></div></div><div id="resourceTable" class="table-wrap"></div></article>
+        </section>
+
+        <section class="page" id="page-evacuation">
+          <div class="page-heading"><div><p class="eyebrow" data-i18n="evacuationEyebrow">CIVILIAN SAFETY / 06</p><h1 data-i18n="evacuationTitle">Evacuation management</h1><p class="muted" data-i18n="evacuationIntro">Move people from affected districts to a safe destination and check shelter capacity.</p></div></div>
+          <div class="two-column evacuation-layout">
+            <article class="panel"><div class="panel-heading"><div><h2 data-i18n="newEvacuation">Create evacuation record</h2><p data-i18n="evacuationHint">The system calculates completed or partial evacuation.</p></div></div>
+              <form id="evacuationForm" class="stack-form"><label><span data-i18n="sourceDistrict">Source district</span><select id="sourceDistrict"></select></label><label><span data-i18n="destinationShelter">Destination / shelter</span><select id="destinationShelter"></select></label><label><span data-i18n="peopleCount">People to evacuate</span><input type="number" id="peopleCount" min="1" value="40" required></label><label><span data-i18n="shelterCapacity">Available shelter capacity</span><input type="number" id="shelterCapacity" min="1" value="30" required></label><button class="primary-button" type="submit" data-i18n="processEvacuation">Process evacuation →</button></form>
+            </article>
+            <article class="panel evacuation-info"><div class="safety-icon">⌂</div><h2 data-i18n="safetyFirst">Safety comes first</h2><p data-i18n="safetyText">Evacuation records show how many people were moved successfully and how many still need a safe place.</p><div class="safety-stat"><span data-i18n="peopleMoved">People moved</span><strong id="peopleMoved">0</strong></div><div class="safety-stat"><span data-i18n="pendingPeople">Still waiting</span><strong id="peopleWaiting">0</strong></div></article>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><h2 data-i18n="evacuationHistory">Evacuation history</h2><p data-i18n="evacuationHistoryHint">All evacuation records</p></div></div><div id="evacuationTable" class="table-wrap"></div></article>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="page-heading"><div><p class="eyebrow" data-i18n="reportsEyebrow">SYSTEM INSIGHTS / 07</p><h1 data-i18n="reportsTitle">Reports & statistics</h1><p class="muted" data-i18n="reportsIntro">A live summary of incidents, district damage, resources, and evacuation.</p></div><button class="secondary-button" id="resetDemo" data-i18n="resetDemo">Reset demo data</button></div>
+          <div class="metric-grid report-metrics" id="reportMetrics"></div>
+          <div class="two-column"><article class="panel"><div class="panel-heading"><div><h2 data-i18n="damageReport">District damage report</h2><p data-i18n="damageReportHint">Current estimated damage percentages</p></div></div><div id="damageReport" class="bar-list"></div></article><article class="panel"><div class="panel-heading"><div><h2 data-i18n="disasterBreakdown">Incident breakdown</h2><p data-i18n="breakdownHint">Incidents by disaster type</p></div></div><div id="disasterBreakdown" class="bar-list"></div></article></div>
+        </section>
+        <footer class="footer"><span>© 2026 APOCALYPSE Disaster Management System</span><span data-i18n="frontendNote">Front-end demonstration · Local browser data</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
